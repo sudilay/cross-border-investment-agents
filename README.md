@@ -148,7 +148,7 @@ Reproduce the results table:
 # quick sanity check
 python run.py bench --config exp06_full_stack.yaml --story US-001 --story US-INJECT-01
 
-# full matrix (7 configs × 25 stories × 3 repeats — several hours, costs real money)
+# full matrix (8 configs × 25 stories × 3 repeats — several hours, costs real money)
 python run.py bench --all-configs --all-stories --repeats 3
 
 # merge result CSVs from any run directory
@@ -240,4 +240,10 @@ Metrics per run: decision accuracy, ordinal decision distance, risk-score MAE, c
 
 ---
 
-Built as a term project for **YZV 445E — Artificial Intelligence Project**, Istanbul Technical University, Spring 2025-26.
+## Authors
+
+Sude Dilay Tunç · Ömer Faruk San · Burak Korkmaz
+
+Built as a term project for **YZV 445E — Artificial Intelligence Project**, Istanbul Technical University, Spring 2025-26. Released under the [MIT License](LICENSE).
+
+All companies, financial filings, deals and case studies in `data/kbs/` are synthetic, authored for this evaluation. The legal documents are condensed summaries written for retrieval testing, not authoritative legal texts.

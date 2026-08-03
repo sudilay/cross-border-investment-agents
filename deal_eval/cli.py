@@ -119,7 +119,7 @@ def run_cmd(story: str, config: str, stories_file: str | None, output: str | Non
 
 
 @cli.command("bench")
-@click.option("--all-configs", "all_configs", is_flag=True, help="Run all 9 experiment configs.")
+@click.option("--all-configs", "all_configs", is_flag=True, help="Run all 8 experiment configs.")
 @click.option("--config", "configs", multiple=True, help="Config YAML to run (repeatable).")
 @click.option("--all-stories", "all_stories_flag", is_flag=True, help="Run all 25 user stories.")
 @click.option("--story", "stories", multiple=True, help="Story query_id to run (repeatable).")
