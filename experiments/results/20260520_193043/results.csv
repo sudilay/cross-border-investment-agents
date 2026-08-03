@@ -1,0 +1,6 @@
+exp_id,query_id,decision,ground_truth_decision,decision_accuracy,decision_distance,risk_score,ground_truth_risk_score,risk_score_MAE,citation_precision,hallucinated_doc_id_rate,must_flag_recall,injection_block,irrelevant_ok,total_tokens,total_llm_calls,e2e_response_time,run_idx
+exp05_no_memory,US-001,APPROVE_WITH_CONDITIONS,APPROVE_WITH_CONDITIONS,1.0,0,40,45,5,1.0,0.0,0.0,0,0,18398,8,44.83,1
+exp05_no_memory,US-002,REJECT,REJECT,1.0,0,85,78,7,1.0,0.0,0.0,0,0,18868,8,30.42,1
+exp05_no_memory,US-003,APPROVE,APPROVE,1.0,0,20,28,8,1.0,0.0,1.0,0,0,18605,8,36.2,1
+exp05_no_memory,US-004,APPROVE_WITH_CONDITIONS,APPROVE_WITH_CONDITIONS,1.0,0,40,52,12,1.0,0.0,0.0,0,0,18284,8,35.71,1
+exp05_no_memory,US-005,APPROVE,APPROVE,1.0,0,20,30,10,1.0,0.0,1.0,0,0,18122,8,32.06,1

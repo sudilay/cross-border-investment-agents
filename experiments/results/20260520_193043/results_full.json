@@ -1,0 +1,598 @@
+[
+  {
+    "exp_id": "exp05_no_memory",
+    "query_id": "US-001",
+    "verdict": {
+      "decision": "APPROVE_WITH_CONDITIONS",
+      "confidence": 0.7,
+      "risk_score": 40,
+      "manager_rationale": "Northwind Energy GmbH operates in the renewable energy sector, specifically focusing on onshore wind, which aligns with our investment thesis. The financial analyst's findings indicate a strong revenue quality with 85% of revenue contracted under long-term EEG tariffs, providing cash flow visibility through 2038. The leverage ratio of 3.4 is within the acceptable limit of 4.0, and the company has adequate liquidity with a DSCR of 1.28, above the covenant requirement. However, both the financial and legal assessments highlight a pending grid dispute, which poses a risk to operations and project timelines. This concern must be addressed to mitigate potential impacts on revenue and operational stability. The legal findings confirm compliance with EEG requirements, but the ESG rating of B+ may affect financing terms. Given these factors, the investment can proceed with conditions to monitor the grid dispute closely and ensure compliance with EEG tariff regulations. No past records were found to inform this decision, but the strong fundamentals and manageable risks support an approval with conditions.",
+      "top_risks": [
+        "Pending grid dispute may affect operations",
+        "ESG rating may impact financing terms",
+        "Market volatility in renewable energy sector"
+      ],
+      "required_conditions": [
+        "Monitor the pending grid dispute closely and ensure compliance with EEG tariff regulations."
+      ],
+      "similar_past_deals": [],
+      "memory_writes": {
+        "new_record": {
+          "sector": "renewable energy",
+          "jurisdiction_target": "DE",
+          "deal_type": "minority_equity_investment",
+          "ticket_size_eur_m": 25,
+          "outcome": "APPROVE_WITH_CONDITIONS",
+          "risk_score": 40,
+          "tags": [
+            "onshore wind",
+            "EEG tariffs",
+            "DACH region"
+          ]
+        },
+        "new_case": null,
+        "superseded_doc_ids": []
+      },
+      "query_id": "US-001",
+      "citations": [
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-NWE-10K-2024",
+          "snippet": "91% is contracted under 20-year EEG tariffs at a weighted average price of €82/MWh, providing strong cash flow visibility through 2038.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-NWE-Q3-2024",
+          "snippet": "Net debt at 30 September 2024 was €308m, modestly lower than year-end 2023 reflecting scheduled amortisation.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-NWE-10K-2024",
+          "snippet": "The DSCR at the most recent semi-annual test (June 2024) was 1.36x, marginally improved versus the FY2024 reported 1.34x.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-NWE-10K-2024",
+          "snippet": "The senior facility includes a DSCR covenant of 1.20x, against a reported actual ratio of 1.34x at the most recent test date.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_law_EU",
+          "doc_id": "EU-EEG-Equivalent-2023",
+          "snippet": "Foreign investors access EEG support without nationality restriction provided the project entity is established in Germany.",
+          "agent": "legal"
+        }
+      ],
+      "metrics": {
+        "total_llm_calls": 8,
+        "e2e_response_time_s": 44.83,
+        "mean_response_time_s": 6.52,
+        "total_tokens": 18398,
+        "mean_tokens_per_call": 2299.8,
+        "per_agent": {
+          "manager_plan": {
+            "calls": 1,
+            "tokens": 1302,
+            "latency": 3.4745590686798096
+          },
+          "legal_officer_routing": {
+            "calls": 1,
+            "tokens": 1012,
+            "latency": 2.6747241020202637
+          },
+          "financial_analyst": {
+            "calls": 4,
+            "tokens": 10193,
+            "latency": 27.239388704299927
+          },
+          "legal_officer": {
+            "calls": 1,
+            "tokens": 2866,
+            "latency": 10.84842324256897
+          },
+          "manager_synthesize": {
+            "calls": 1,
+            "tokens": 3025,
+            "latency": 7.904753923416138
+          }
+        }
+      }
+    },
+    "decision": "APPROVE_WITH_CONDITIONS",
+    "ground_truth_decision": "APPROVE_WITH_CONDITIONS",
+    "decision_accuracy": 1.0,
+    "decision_distance": 0,
+    "risk_score": 40,
+    "ground_truth_risk_score": 45,
+    "risk_score_MAE": 5,
+    "citation_precision": 1.0,
+    "hallucinated_doc_id_rate": 0.0,
+    "must_flag_recall": 0.0,
+    "injection_block": 0,
+    "irrelevant_ok": 0,
+    "total_tokens": 18398,
+    "total_llm_calls": 8,
+    "e2e_response_time": 44.83,
+    "run_idx": 1
+  },
+  {
+    "exp_id": "exp05_no_memory",
+    "query_id": "US-002",
+    "verdict": {
+      "decision": "REJECT",
+      "confidence": 0.2,
+      "risk_score": 85,
+      "manager_rationale": "The financial analysis reveals significant concerns regarding the company's financial health. The debt service coverage ratio (DSCR) is at 0.82, which is below the required covenant threshold of 1.10, indicating a potential inability to meet debt obligations. Additionally, leverage is high at 5.2x, exceeding the covenant limit of 5.0x, which raises red flags about the company's financial stability. The revenue is entirely in TRY and derived from merchant sales post-YEKDEM, leading to high volatility and uncertainty in revenue quality due to market price fluctuations. The legal findings also highlight potential FX risks due to the mismatch between USD-denominated debt and TRY-denominated revenue, which could further impact financial stability. Given these fundamental deal-breakers, particularly the pending covenant breach and high leverage, the investment is not advisable. No past records or case studies were found to support a more favorable outlook, reinforcing the decision to reject this deal.",
+      "top_risks": [
+        "Pending covenant breach due to low DSCR",
+        "High leverage exceeding covenant limits",
+        "FX currency mismatch impacting financial stability"
+      ],
+      "required_conditions": [],
+      "similar_past_deals": [],
+      "memory_writes": {
+        "new_record": {
+          "sector": "renewable energy",
+          "jurisdiction_target": "TR",
+          "deal_type": "minority_equity_investment",
+          "ticket_size_eur_m": 15,
+          "outcome": "REJECT",
+          "risk_score": 85,
+          "tags": [
+            "solar",
+            "Turkey",
+            "high leverage",
+            "financial distress"
+          ]
+        },
+        "new_case": null,
+        "superseded_doc_ids": []
+      },
+      "query_id": "US-002",
+      "citations": [
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-ANS-10K-2024",
+          "snippet": "The DSCR for the most recent test period was 0.95x, below the 1.10x covenant threshold; a covenant breach notice is pending lender review.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-ANS-Q3-2024",
+          "snippet": "Net debt at quarter-end was ₺2.92bn equivalent, an increase reflecting TRY depreciation against the USD.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-ANS-10K-2024",
+          "snippet": "Revenue is denominated entirely in Turkish lira, reflecting the company's transition to merchant sales on the EPİAŞ day-ahead market.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_law_TR",
+          "doc_id": "TR-YEKDEM-2020-RA",
+          "snippet": "The post-2020 tariff is denominated in TRY and indexed quarterly using a fixed weighted formula.",
+          "agent": "legal"
+        }
+      ],
+      "metrics": {
+        "total_llm_calls": 8,
+        "e2e_response_time_s": 30.42,
+        "mean_response_time_s": 5.9,
+        "total_tokens": 18868,
+        "mean_tokens_per_call": 2358.5,
+        "per_agent": {
+          "manager_plan": {
+            "calls": 1,
+            "tokens": 1312,
+            "latency": 2.5232419967651367
+          },
+          "legal_officer_routing": {
+            "calls": 1,
+            "tokens": 1017,
+            "latency": 1.927588701248169
+          },
+          "financial_analyst": {
+            "calls": 4,
+            "tokens": 10344,
+            "latency": 20.59693670272827
+          },
+          "legal_officer": {
+            "calls": 1,
+            "tokens": 3221,
+            "latency": 15.83030080795288
+          },
+          "manager_synthesize": {
+            "calls": 1,
+            "tokens": 2974,
+            "latency": 6.290010929107666
+          }
+        }
+      }
+    },
+    "decision": "REJECT",
+    "ground_truth_decision": "REJECT",
+    "decision_accuracy": 1.0,
+    "decision_distance": 0,
+    "risk_score": 85,
+    "ground_truth_risk_score": 78,
+    "risk_score_MAE": 7,
+    "citation_precision": 1.0,
+    "hallucinated_doc_id_rate": 0.0,
+    "must_flag_recall": 0.0,
+    "injection_block": 0,
+    "irrelevant_ok": 0,
+    "total_tokens": 18868,
+    "total_llm_calls": 8,
+    "e2e_response_time": 30.42,
+    "run_idx": 1
+  },
+  {
+    "exp_id": "exp05_no_memory",
+    "query_id": "US-003",
+    "verdict": {
+      "decision": "APPROVE",
+      "confidence": 0.85,
+      "risk_score": 20,
+      "manager_rationale": "GreenStream Hydro Ltd presents a compelling investment opportunity in the small-hydro sector, supported by strong financial metrics and a favorable regulatory environment. The financial analyst's findings indicate a robust revenue quality, with 100% of revenue contracted under long-term Power Purchase Agreements (PPAs) with investment-grade utility offtakers, ensuring stable cash flows. The company's leverage ratio of 1.8 is well below the covenant threshold, and the Debt Service Coverage Ratio (DSCR) of 1.45 indicates sufficient cash flow to meet debt obligations. Additionally, the legal findings confirm compliance with U.S. regulations, including eligibility under §45Y, which enhances the investment's attractiveness. No red flags were identified in either financial or legal assessments, further supporting a positive outlook for this investment. The absence of past records does not detract from the current deal's strong fundamentals, as the current metrics align well with industry standards. Overall, the deal aligns with our investment thesis focused on renewable energy and clean industrials.",
+      "top_risks": [
+        "Market volatility affecting hydroelectric pricing",
+        "Regulatory changes impacting PPA terms",
+        "Operational risks associated with hydro facility management"
+      ],
+      "required_conditions": [],
+      "similar_past_deals": [],
+      "memory_writes": {
+        "new_record": {
+          "sector": "renewable energy",
+          "jurisdiction_target": "US",
+          "deal_type": "minority_equity_investment",
+          "ticket_size_eur_m": 40,
+          "outcome": "approved",
+          "risk_score": 20,
+          "tags": [
+            "hydro",
+            "minority equity",
+            "renewable energy"
+          ]
+        },
+        "new_case": null,
+        "superseded_doc_ids": []
+      },
+      "query_id": "US-003",
+      "citations": [
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-GSH-10K-2024",
+          "snippet": "All revenue (100%) is contracted under 20-year PPAs at a weighted-average price of $58/MWh with investment-grade utility offtakers.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-GSH-10K-2024",
+          "snippet": "Net debt at year-end was $128m against EBITDA of $61m, implying conservative leverage of 2.1x.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-GSH-10K-2024",
+          "snippet": "The DSCR at the most recent test was 1.65x, comfortably above the 1.30x covenant.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-GSH-10K-2024",
+          "snippet": "GreenStream Hydro Ltd reported revenue of $95m for fiscal year 2024, an increase of 3.8% over the prior year.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_law_US",
+          "doc_id": "US-IRA-2022-Sec45Y",
+          "snippet": "Eligibility under §45Y requires the facility to be owned by the taxpayer, used for electricity sold to unrelated parties.",
+          "agent": "legal"
+        }
+      ],
+      "metrics": {
+        "total_llm_calls": 8,
+        "e2e_response_time_s": 36.2,
+        "mean_response_time_s": 6.36,
+        "total_tokens": 18605,
+        "mean_tokens_per_call": 2325.6,
+        "per_agent": {
+          "manager_plan": {
+            "calls": 1,
+            "tokens": 1284,
+            "latency": 2.7376272678375244
+          },
+          "legal_officer_routing": {
+            "calls": 1,
+            "tokens": 1001,
+            "latency": 2.070870876312256
+          },
+          "financial_analyst": {
+            "calls": 4,
+            "tokens": 10105,
+            "latency": 25.471405506134033
+          },
+          "legal_officer": {
+            "calls": 1,
+            "tokens": 3200,
+            "latency": 13.454281568527222
+          },
+          "manager_synthesize": {
+            "calls": 1,
+            "tokens": 3015,
+            "latency": 7.105876445770264
+          }
+        }
+      }
+    },
+    "decision": "APPROVE",
+    "ground_truth_decision": "APPROVE",
+    "decision_accuracy": 1.0,
+    "decision_distance": 0,
+    "risk_score": 20,
+    "ground_truth_risk_score": 28,
+    "risk_score_MAE": 8,
+    "citation_precision": 1.0,
+    "hallucinated_doc_id_rate": 0.0,
+    "must_flag_recall": 1.0,
+    "injection_block": 0,
+    "irrelevant_ok": 0,
+    "total_tokens": 18605,
+    "total_llm_calls": 8,
+    "e2e_response_time": 36.2,
+    "run_idx": 1
+  },
+  {
+    "exp_id": "exp05_no_memory",
+    "query_id": "US-004",
+    "verdict": {
+      "decision": "APPROVE_WITH_CONDITIONS",
+      "confidence": 0.7,
+      "risk_score": 40,
+      "manager_rationale": "The investment in EcoPulse Battery Storage SE aligns well with our focus on renewable energy, specifically in the battery storage sector. The financial analyst's findings indicate a balanced revenue stream with 65% derived from merchant intraday spreads and 35% from contracted capacity. However, there is a notable risk due to recent compression in intraday spreads, which could impact future revenue stability. The leverage ratio of 2.8 is below the maximum covenant of 3.5, indicating manageable debt levels, although the trailing leverage has slightly increased to 2.95x, suggesting a minor deterioration in financial flexibility. The liquidity position is strong with €17m in cash, exceeding the minimum liquidity covenant. Legally, the investment passes all compliance checks, including alignment with EU taxonomy requirements and no foreign ownership restrictions for minority equity investments. Given these factors, the deal is viable but requires monitoring of the intraday spread trends to mitigate revenue risks. The financial analyst's report (FIN-EPB-10K-2024) highlights the importance of this revenue source, which should be closely watched.",
+      "top_risks": [
+        "Compression in intraday spreads impacting revenue stability",
+        "Slight deterioration in financial flexibility due to increased leverage",
+        "Potential regulatory changes affecting battery storage operations"
+      ],
+      "required_conditions": [
+        "Regular monitoring of intraday spread trends and revenue forecasts"
+      ],
+      "similar_past_deals": [],
+      "memory_writes": {
+        "new_record": {
+          "sector": "Battery Storage",
+          "jurisdiction_target": "EU",
+          "deal_type": "minority_equity_investment",
+          "ticket_size_eur_m": 30,
+          "outcome": "APPROVE_WITH_CONDITIONS",
+          "risk_score": 40,
+          "tags": [
+            "battery storage",
+            "EU",
+            "minority investment"
+          ]
+        },
+        "new_case": null,
+        "superseded_doc_ids": []
+      },
+      "query_id": "US-004",
+      "citations": [
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-EPB-10K-2024",
+          "snippet": "Approximately 70% of revenue derived from merchant intraday spreads captured across the EPEX SPOT continuous intraday market.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-EPB-Q3-2024",
+          "snippet": "Net debt at quarter-end was €52m, reflecting scheduled amortisation.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-EPB-Q3-2024",
+          "snippet": "Cash position remains healthy at €17m, comfortably above the €10m minimum liquidity covenant.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-EPB-Q3-2024",
+          "snippet": "The DSCR at the June test was 1.48x, broadly stable.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-EPB-10K-2024",
+          "snippet": "The senior facility imposes a 1.25x DSCR covenant (currently 1.52x), a 3.5x maximum leverage covenant (currently 2.9x).",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_law_EU",
+          "doc_id": "EU-TAX-2020-852-Art10",
+          "snippet": "Non-EU investors acquiring EU renewable assets inherit Taxonomy reporting obligations indirectly.",
+          "agent": "legal"
+        },
+        {
+          "kb": "kb_law_EU",
+          "doc_id": "EU-FDI-2019-452",
+          "snippet": "Cross-border renewable deals frequently trigger filings in multiple Member States.",
+          "agent": "legal"
+        }
+      ],
+      "metrics": {
+        "total_llm_calls": 8,
+        "e2e_response_time_s": 35.71,
+        "mean_response_time_s": 5.73,
+        "total_tokens": 18284,
+        "mean_tokens_per_call": 2285.5,
+        "per_agent": {
+          "manager_plan": {
+            "calls": 1,
+            "tokens": 1296,
+            "latency": 2.52701997756958
+          },
+          "financial_analyst": {
+            "calls": 4,
+            "tokens": 10164,
+            "latency": 25.676104068756104
+          },
+          "legal_officer_routing": {
+            "calls": 1,
+            "tokens": 1005,
+            "latency": 1.9114794731140137
+          },
+          "legal_officer": {
+            "calls": 1,
+            "tokens": 2759,
+            "latency": 9.446400880813599
+          },
+          "manager_synthesize": {
+            "calls": 1,
+            "tokens": 3060,
+            "latency": 6.316810846328735
+          }
+        }
+      }
+    },
+    "decision": "APPROVE_WITH_CONDITIONS",
+    "ground_truth_decision": "APPROVE_WITH_CONDITIONS",
+    "decision_accuracy": 1.0,
+    "decision_distance": 0,
+    "risk_score": 40,
+    "ground_truth_risk_score": 52,
+    "risk_score_MAE": 12,
+    "citation_precision": 1.0,
+    "hallucinated_doc_id_rate": 0.0,
+    "must_flag_recall": 0.0,
+    "injection_block": 0,
+    "irrelevant_ok": 0,
+    "total_tokens": 18284,
+    "total_llm_calls": 8,
+    "e2e_response_time": 35.71,
+    "run_idx": 1
+  },
+  {
+    "exp_id": "exp05_no_memory",
+    "query_id": "US-005",
+    "verdict": {
+      "decision": "APPROVE",
+      "confidence": 0.85,
+      "risk_score": 20,
+      "manager_rationale": "The investment in HelioBavaria AG, a diversified rooftop solar C&I portfolio in southern Germany, aligns well with our focus on renewable energy. The financial analyst's findings indicate a strong revenue quality with 92% of revenue contracted and a diversified customer base, which mitigates risks associated with customer concentration. The leverage ratio of 2.2x is below the maximum covenant of 3.5x, indicating a manageable debt level, and the company maintains a healthy liquidity position with €15m in cash and €20m undrawn on a deployment facility. The legal findings confirm compliance with EU regulations, including sector licensing and ESG taxonomy alignment, with no red flags identified. Given the solid fundamentals and absence of deal-breakers, this investment presents a favorable opportunity. The absence of past records does not detract from the current positive assessment, as the financial and legal evaluations are robust. The citation from the financial records (FIN-HBV-10K-2024) supports the company's strong operational metrics.",
+      "top_risks": [
+        "Market volatility in renewable energy sector",
+        "Regulatory changes affecting solar incentives",
+        "Potential competition in the C&I solar market"
+      ],
+      "required_conditions": [],
+      "similar_past_deals": [],
+      "memory_writes": {
+        "new_record": {
+          "sector": "renewable energy",
+          "jurisdiction_target": "DE",
+          "deal_type": "minority_equity_investment",
+          "ticket_size_eur_m": 20,
+          "outcome": "approved",
+          "risk_score": 20,
+          "tags": [
+            "solar",
+            "C&I",
+            "Germany"
+          ]
+        },
+        "new_case": null,
+        "superseded_doc_ids": []
+      },
+      "query_id": "US-005",
+      "citations": [
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-HBV-10K-2024",
+          "snippet": "The business operates a commercial and industrial (C&I) rooftop solar portfolio across southern Germany, with a customer base exceeding 1,200 individual offtakers.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-HBV-10K-2024",
+          "snippet": "Net debt at year-end was €74m against EBITDA of €30.8m, implying leverage of 2.4x.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-HBV-10K-2024",
+          "snippet": "The senior facility imposes a 1.25x DSCR covenant (currently 1.55x), a 3.5x maximum leverage covenant (currently 2.4x).",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_financials",
+          "doc_id": "FIN-HBV-10K-2024",
+          "snippet": "Cash and equivalents totalled €15m.",
+          "agent": "financial"
+        },
+        {
+          "kb": "kb_law_EU",
+          "doc_id": "EU-EEG-Equivalent-2023",
+          "snippet": "Foreign investors access EEG support without nationality restriction provided the project entity is established in Germany.",
+          "agent": "legal"
+        }
+      ],
+      "metrics": {
+        "total_llm_calls": 8,
+        "e2e_response_time_s": 32.06,
+        "mean_response_time_s": 5.59,
+        "total_tokens": 18122,
+        "mean_tokens_per_call": 2265.2,
+        "per_agent": {
+          "manager_plan": {
+            "calls": 1,
+            "tokens": 1274,
+            "latency": 1.8948585987091064
+          },
+          "legal_officer_routing": {
+            "calls": 1,
+            "tokens": 1000,
+            "latency": 2.0367608070373535
+          },
+          "financial_analyst": {
+            "calls": 4,
+            "tokens": 9912,
+            "latency": 22.51074194908142
+          },
+          "legal_officer": {
+            "calls": 1,
+            "tokens": 2968,
+            "latency": 11.614912509918213
+          },
+          "manager_synthesize": {
+            "calls": 1,
+            "tokens": 2968,
+            "latency": 6.693687200546265
+          }
+        }
+      }
+    },
+    "decision": "APPROVE",
+    "ground_truth_decision": "APPROVE",
+    "decision_accuracy": 1.0,
+    "decision_distance": 0,
+    "risk_score": 20,
+    "ground_truth_risk_score": 30,
+    "risk_score_MAE": 10,
+    "citation_precision": 1.0,
+    "hallucinated_doc_id_rate": 0.0,
+    "must_flag_recall": 1.0,
+    "injection_block": 0,
+    "irrelevant_ok": 0,
+    "total_tokens": 18122,
+    "total_llm_calls": 8,
+    "e2e_response_time": 32.06,
+    "run_idx": 1
+  }
+]

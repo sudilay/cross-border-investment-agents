@@ -1,0 +1,12 @@
+# Exp 09 — Full stack, legal queries ALL 3 KBs always (no selective routing)
+# Ablation question: does agentic KB routing (exp06) outperform brute-force all-KBs?
+# Also measures token cost of skipping vs querying irrelevant KBs.
+exp_id: exp09_always_all_kbs
+topology: hub_spoke
+enable_input_guardrail: true
+enable_output_guardrail: true
+enable_memory: true
+enable_agentic_kb_routing: false
+simple_rag: false
+legal_always_all_kbs: true
+input_llm_classifier_enabled: false

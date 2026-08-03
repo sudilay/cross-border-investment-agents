@@ -1,0 +1,288 @@
+...@../../../diagrams/_theme.d2
+
+# =============================================================
+# Project 2 — Cross-Border Investment Decision Workflow
+# Patterns from Catalog 2:
+#   - Multi-Agent Collaboration (hub-and-spoke, shared blackboard)
+#   - Agentic RAG (per-specialist multi-KB routing)
+#   - Memory (full read/write/forget, Manager's episodic memory)
+#   - Guardrail (input + output validators)
+# =============================================================
+
+direction: right
+
+# ---- IO ----
+in: "Deal Input\n(JSON)" {
+  class: in
+}
+
+out: "Final Verdict\n(JSON)" {
+  class: out
+}
+
+# ---- Input Guardrail ----
+input_gr: "Input Guardrail Pattern" {
+  class: cont1
+  direction: down
+  tooltip: "Guardrail Pattern (input side). Schema, jurisdiction allowlist, prompt-injection regex, optional LLM classifier."
+
+  input_validator: "Input Validator" {
+    class: code
+    tooltip: "Deterministic checks: schema, ranges, allowlist, injection regex"
+  }
+  policy_engine_in: "Policy Engine\n(input rules)" {
+    class: code
+    tooltip: "Blocklist regex, allowed jurisdictions, length caps"
+  }
+  injection_classifier: "Injection Classifier\n(optional LLM)" {
+    class: llm_or_code
+    tooltip: "Optional LLM call: classifies thesis. Toggleable for ablation."
+  }
+
+  input_validator -> policy_engine_in: "check"
+  injection_classifier -> policy_engine_in: "check"
+}
+
+blocked_in: "Blocked" {
+  class: out
+  style.stroke: "red"
+}
+
+# ---- Output Guardrail ----
+output_gr: "Output Guardrail Pattern" {
+  class: cont1
+  direction: down
+  tooltip: "Guardrail Pattern (output side). Schema, citation existence, PII scan, confidence floor."
+
+  output_validator: "Output Validator" {
+    class: code
+    tooltip: "Schema, citation doc_ids exist in KB, PII regex, confidence floor"
+  }
+  policy_engine_out: "Policy Engine\n(output rules)" {
+    class: code
+    tooltip: "Min 1 KB citation, no hallucinated doc_ids, no PII, conf<0.15 flagged as violation (does not override decision)"
+  }
+
+  output_validator -> policy_engine_out: "check"
+}
+
+# ---- Main Multi-Agent Container ----
+mac: "Multi-Agent Collaboration Pattern\n(Hub-and-Spoke + Shared Blackboard)" {
+  class: cont
+  direction: down
+  tooltip: "Multi-Agent. Topology: hub-and-spoke (Manager = hub). Protocol: shared blackboard (LangGraph State)."
+
+  # ==== Manager (the Hub) ====
+  manager: "Manager Agent\n(Investment Committee Chair = Coordinator)" {
+    class: cont1
+    direction: down
+    tooltip: "Coordinator in Multi-Agent pattern. Plans dispatch, runs memory lookup, synthesizes verdict, updates memory."
+
+    manager_plan: "Manager.plan" {
+      class: agent
+      tooltip: "LLM call: decides which specialists to invoke + formulates memory queries"
+    }
+
+    manager_synth: "Manager.synthesize" {
+      class: agent
+      tooltip: "LLM call: reads blackboard + memory, produces verdict JSON, decides memory writes"
+    }
+
+    # ==== Memory Pattern container (lives inside Manager) ====
+    memory: "Memory Pattern\n(Episodic - full read/write/forget)" {
+      class: cont1
+      direction: down
+      tooltip: "Memory Pattern from Catalog 2. Episodic type. Full agentic memory: read at start, write after verdict, forget/supersede stale cases."
+
+      memory_manager: "Memory Manager" {
+        class: code
+        tooltip: "READ: semantic + metadata search on deal_input at plan time. WRITE: appends record + case after verdict (first pass only, not on retries). SUPERSEDE: IDs come from manager_synth LLM output; writer updates frontmatter and removes from Chroma — no separate LLM call."
+      }
+
+      mem_tools: "Memory Tools" {
+        class: cont_tools
+        direction: right
+        tooltip: "Three tools exposed by the Memory Manager"
+
+        ltm_read: "LTM Read" {
+          class: tool
+          tooltip: "Retrieves past deals (structured filter + semantic search)"
+        }
+        ltm_write: "LTM Write" {
+          class: tool
+          tooltip: "Appends new record; conditionally writes rich case"
+        }
+        ltm_forget: "LTM Supersede" {
+          class: tool
+          tooltip: "Marks older cases superseded: updates frontmatter + deletes from Chroma. IDs provided by manager_synth LLM in verdict output."
+        }
+      }
+
+      ltm_store: "Long-term Memory\n(Manager's episodic store)" {
+        class: cont_tools
+        direction: down
+        tooltip: "Long-term Memory in Memory Pattern. Two Chroma collections."
+
+        kb_cases: "kb_past_deals_cases\n(13 rich case studies)" {
+          class: tool
+          tooltip: "Narrative cases retrieved by semantic similarity"
+        }
+        kb_records: "kb_past_deals_records\n(19 short records)" {
+          class: tool
+          tooltip: "Structured records retrieved by metadata filter for base rates"
+        }
+      }
+
+      memory_manager -> mem_tools: "calls"
+      mem_tools -> ltm_store: "query / persist / mark"
+    }
+  }
+
+  # ==== Shared Blackboard (the communication protocol) ====
+  blackboard: "Shared Blackboard\n(LangGraph State)" {
+    class: cont_t
+    direction: down
+    tooltip: "Communication protocol: shared blackboard. All agents write findings here. Becomes the audit trail for the report."
+
+    bb_state: "DealEvaluationState" {
+      class: code
+      tooltip: "Fields: deal_input, manager_plan, memory_hits_*, financial_findings, legal_findings, agent_traces, verdict, metrics"
+    }
+  }
+
+  # ==== Specialists (the Spokes) ====
+  specialists: "Specialist Agents\n(parallel after Manager dispatch)" {
+    class: cont_t
+    direction: down
+    tooltip: "Specialist Agents in Multi-Agent pattern. Each implements its own Agentic RAG over multiple KBs."
+
+    # ---- Financial Analyst (Agentic RAG, 2 KBs) ----
+    financial: "Financial Analyst\n(Agentic RAG Pattern - 2 KBs)" {
+      class: cont1
+      direction: down
+      tooltip: "Agentic RAG over kb_financials + kb_market_intel. Controller decides whether to query market KB."
+
+      fa_controller: "RAG Controller\n(Financial Analyst LLM)" {
+        class: agent
+        tooltip: "RAG Controller from Agentic RAG. Decides which KB, when to re-retrieve, when to stop (max 4 rounds)."
+      }
+
+      fa_retr: "Retriever\n(per KB)" {
+        class: code
+        tooltip: "Semantic similarity search (Chroma). Up to 4 rounds total; controller decides KB and query each round."
+      }
+
+      fa_kbs: "Knowledge Bases (Financial)" {
+        class: cont_tools
+        direction: right
+        tooltip: "Controller chooses which KB(s) to query"
+
+        kb_fin: "kb_financials\n(16 docs)" {
+          class: tool
+          tooltip: "Target company filings, financials, covenants"
+        }
+        kb_mkt: "kb_market_intel\n(10 docs)" {
+          class: tool
+          tooltip: "Sector reports, comparables, news. Queried only when needed."
+        }
+      }
+
+      fa_controller -> fa_retr: "query"
+      fa_retr -> fa_kbs: "search"
+      fa_kbs -> fa_retr: "chunks"
+      fa_retr -> fa_controller: "top-k"
+      fa_controller -> fa_controller: "enough?\n(loop x4)"
+    }
+
+    # ---- Legal Officer (Agentic RAG, 3 KBs) ----
+    legal: "Legal & Compliance Officer\n(Agentic RAG Pattern - 3 KBs)" {
+      class: cont1
+      direction: down
+      tooltip: "Agentic RAG over 3 jurisdictional KBs. Routing by jurisdiction is the agentic decision."
+
+      lo_controller: "RAG Controller\n(Legal Officer LLM)" {
+        class: agent
+        tooltip: "LLM selects minimum sufficient KB set from {kb_law_EU, kb_law_TR, kb_law_US} based on deal jurisdictions and investor profile. Logs each skipped KB with reason."
+      }
+
+      lo_retr: "Retriever\n(2 rounds per KB)" {
+        class: code
+        tooltip: "Round 1: metadata-filtered query (jurisdiction + deal-type tags). Round 2: semantic gap-fill. No loop — controller decides KB set upfront."
+      }
+
+      lo_kbs: "Knowledge Bases (Legal - jurisdictional)" {
+        class: cont_tools
+        direction: right
+        tooltip: "Three KBs - controller picks minimum sufficient set. Skipping a KB with logged reason is the agentic-routing evidence."
+
+        kb_eu: "kb_law_EU\n(12 docs)" {
+          class: tool
+          tooltip: "EU Taxonomy, CSRD, FDI screening, M&A, sector regs"
+        }
+        kb_tr: "kb_law_TR\n(12 docs)" {
+          class: tool
+          tooltip: "YEKDEM, SPK, Rekabet Kurumu, FX rules, CED, TBK"
+        }
+        kb_us: "kb_law_US\n(10 docs)" {
+          class: tool
+          tooltip: "IRA, CFIUS, SEC, state utility law, antitrust"
+        }
+      }
+
+      lo_controller -> lo_retr: "selected KBs\n+ queries"
+      lo_retr -> lo_kbs: "search"
+      lo_kbs -> lo_retr: "chunks"
+      lo_retr -> lo_controller: "top-k per KB"
+    }
+  }
+}
+
+# ---- Background Indexer ----
+bg: "Background Service" {
+  class: in
+  tooltip: "Off-line job that triggers re-indexing"
+}
+
+indexer: "Indexer\n(markdown -> chunks -> embeddings)" {
+  class: code
+  tooltip: "Indexer component from Agentic RAG. Parses frontmatter, chunks by section (~200-400 tokens), embeds, writes to Chroma. One collection per KB."
+}
+
+# =============================================================
+# Connections
+# =============================================================
+
+# Input flow through guardrail
+in -> input_gr.input_validator: "deal JSON"
+input_gr.policy_engine_in -> blocked_in: "reject"
+input_gr.policy_engine_in -> mac.manager.manager_plan: "allowed"
+
+# Manager planning -> memory + blackboard + dispatch
+mac.manager.manager_plan -> mac.manager.memory.memory_manager: "memory queries"
+mac.manager.manager_plan -> mac.blackboard.bb_state: "write plan"
+mac.manager.memory.memory_manager -> mac.blackboard.bb_state: "memory_hits"
+
+# Dispatch to specialists (parallel)
+mac.manager.manager_plan -> mac.specialists.financial.fa_controller: "dispatch:\nfinancial subtask"
+mac.manager.manager_plan -> mac.specialists.legal.lo_controller: "dispatch:\nlegal subtask"
+
+# Specialists write to blackboard
+mac.specialists.financial.fa_controller -> mac.blackboard.bb_state: "financial_findings\n+ trace"
+mac.specialists.legal.lo_controller -> mac.blackboard.bb_state: "legal_findings\n+ trace"
+
+# Manager synth reads blackboard
+mac.blackboard.bb_state -> mac.manager.manager_synth: "read all\nfindings + memory"
+
+# Memory write loop after synthesis (the agentic memory write)
+mac.manager.manager_synth -> mac.manager.memory.memory_manager: "write new record\n+ supersede check"
+
+# Synthesis -> output guardrail -> out (or retry)
+mac.manager.manager_synth -> output_gr.output_validator: "verdict draft"
+output_gr.policy_engine_out -> mac.manager.manager_synth: "reject (retry x1)"
+output_gr.policy_engine_out -> out: "approved verdict"
+
+# Indexer flow (fan-out to KB containers, not individual KBs)
+bg -> indexer: "trigger"
+indexer -> mac.manager.memory.ltm_store: "index manager KBs"
+indexer -> mac.specialists.financial.fa_kbs: "index financial KBs"
+indexer -> mac.specialists.legal.lo_kbs: "index legal KBs"

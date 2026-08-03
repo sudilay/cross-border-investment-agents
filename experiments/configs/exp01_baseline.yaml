@@ -1,0 +1,11 @@
+# Exp 01 — Single LLM, no retrieval (absolute baseline)
+# Ablation question: what does the LLM know without any KB access?
+exp_id: exp01_baseline
+topology: single_agent
+enable_input_guardrail: true
+enable_output_guardrail: true
+enable_memory: false
+enable_agentic_kb_routing: false
+simple_rag: false
+legal_always_all_kbs: false
+input_llm_classifier_enabled: false

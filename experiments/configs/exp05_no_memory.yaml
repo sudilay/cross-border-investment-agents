@@ -1,0 +1,12 @@
+# Exp 05 — Multi-agent hub-spoke + agentic RAG, no memory
+# Role 1: progression step — adds agentic RAG to multi-agent (vs exp04)
+# Role 2: memory ablation — full stack minus memory (vs exp06)
+exp_id: exp05_no_memory
+topology: hub_spoke
+enable_input_guardrail: true
+enable_output_guardrail: true
+enable_memory: false
+enable_agentic_kb_routing: true
+simple_rag: false
+legal_always_all_kbs: false
+input_llm_classifier_enabled: false

@@ -1,0 +1,12 @@
+# Exp 10 — Fair baseline: single agent + condensed KB summary injected in prompt
+# Ablation question: is multi-agent agentic RAG better than "give the LLM the key facts directly"?
+exp_id: exp10_fair_baseline
+topology: single_agent
+enable_input_guardrail: true
+enable_output_guardrail: true
+enable_memory: false
+enable_agentic_kb_routing: false
+simple_rag: false
+inject_condensed_context: true
+legal_always_all_kbs: false
+input_llm_classifier_enabled: false

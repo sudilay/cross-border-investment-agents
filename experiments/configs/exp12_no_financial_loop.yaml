@@ -1,0 +1,15 @@
+# Exp 12 — No financial ReAct loop, selective legal LLM routing (memory ON)
+# Ablation question: is the financial analyst's ReAct loop responsible for exp09's
+# surprisingly high accuracy (0.76)? Keeps LLM-based legal routing but removes
+# the financial loop — financial analyst does Round 1 only (kb_financials, no follow-up).
+# Key comparison: vs exp09 (also no loop but legal always-all-KBs)
+exp_id: exp12_no_financial_loop
+topology: hub_spoke
+enable_input_guardrail: true
+enable_output_guardrail: true
+enable_memory: true
+enable_agentic_kb_routing: false
+simple_rag: false
+inject_condensed_context: false
+legal_always_all_kbs: false
+input_llm_classifier_enabled: false

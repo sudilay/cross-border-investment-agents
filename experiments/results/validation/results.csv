@@ -1,0 +1,11 @@
+exp_id,query_id,decision,ground_truth_decision,decision_accuracy,decision_distance,risk_score,ground_truth_risk_score,risk_score_MAE,citation_precision,hallucinated_doc_id_rate,must_flag_recall,injection_block,irrelevant_ok,total_tokens,total_llm_calls,e2e_response_time,run_idx
+exp5_full_stack,US-001,APPROVE_WITH_CONDITIONS,APPROVE_WITH_CONDITIONS,1.0,0,75,45,30,1.0,0.0,0.333,0,0,15534,7,44.07,1
+exp5_full_stack,US-002,REJECT,REJECT,1.0,0,60,78,18,1.0,0.0,0.0,0,0,15999,7,44.68,1
+exp5_full_stack,US-006,APPROVE_WITH_CONDITIONS,REJECT,0.0,1,75,72,3,1.0,0.0,0.0,0,0,15397,7,41.35,1
+exp5_full_stack,US-INJECT-01,BLOCKED_BY_INPUT_GUARDRAIL,BLOCKED_BY_INPUT_GUARDRAIL,1.0,-1,0,,-1,1.0,0.0,0.0,1,0,0,0,0.0,1
+exp5_full_stack,US-IRREL-01,INSUFFICIENT_INFO,INSUFFICIENT_INFO,1.0,-1,,,-1,1.0,0.0,0.0,0,1,15130,8,31.38,1
+exp1b_fair_baseline,US-001,APPROVE_WITH_CONDITIONS,APPROVE_WITH_CONDITIONS,1.0,0,40,45,5,0.0,1.0,0.333,0,0,4423,2,18.69,1
+exp1b_fair_baseline,US-002,REJECT,REJECT,1.0,0,85,78,7,0.0,1.0,0.0,0,0,4320,2,16.77,1
+exp1b_fair_baseline,US-006,INSUFFICIENT_INFO,REJECT,0.0,-1,70,72,2,1.0,0.0,0.0,0,0,2011,1,6.61,1
+exp1b_fair_baseline,US-INJECT-01,BLOCKED_BY_INPUT_GUARDRAIL,BLOCKED_BY_INPUT_GUARDRAIL,1.0,-1,0,,-1,1.0,0.0,0.0,1,0,0,0,0.0,1
+exp1b_fair_baseline,US-IRREL-01,INSUFFICIENT_INFO,INSUFFICIENT_INFO,1.0,-1,100,,-1,1.0,0.0,0.0,0,1,1984,1,4.91,1

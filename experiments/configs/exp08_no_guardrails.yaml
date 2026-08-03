@@ -1,0 +1,12 @@
+# Exp 08 — Full stack minus guardrails (both input and output disabled)
+# Ablation question: do guardrails improve safety and output quality?
+# Key metric: injection_block rate drops to 0%, hallucinated_doc_id_rate rises.
+exp_id: exp08_no_guardrails
+topology: hub_spoke
+enable_input_guardrail: false
+enable_output_guardrail: false
+enable_memory: true
+enable_agentic_kb_routing: true
+simple_rag: false
+legal_always_all_kbs: false
+input_llm_classifier_enabled: false

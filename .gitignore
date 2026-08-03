@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Generated vector store — rebuild with `python run.py index --all`
+data/chroma/
+
+# Episodic memory written by the system at runtime.
+# The seed KBs (REC-2020..2024, CASE-2018..2023) are tracked; generated ones are not.
+data/kbs/kb_past_deals_records/REC-2026-*.md
+data/kbs/kb_past_deals_cases/CASE-2026-*.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Tooling
+.ruff_cache/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

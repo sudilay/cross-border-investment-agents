@@ -1,0 +1,11 @@
+# Exp 06 — Full stack: multi-agent + agentic RAG + episodic memory + guardrails
+# This is the proposed system. All ablations (exp07-exp09) remove one component from this.
+exp_id: exp06_full_stack
+topology: hub_spoke
+enable_input_guardrail: true
+enable_output_guardrail: true
+enable_memory: true
+enable_agentic_kb_routing: true
+simple_rag: false
+legal_always_all_kbs: false
+input_llm_classifier_enabled: false
